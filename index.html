@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transportation Cost Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 Transportation Cost Calculator</h1>
+            <p>Calculate your travel expenses with ease</p>
+        </div>
+
+        <div class="content">
+            <div class="mode-selector">
+                <button class="mode-btn active" onclick="selectMode('car')">
+                    <div class="icon">🚗</div>
+                    <div>Car</div>
+                </button>
+                <button class="mode-btn" onclick="selectMode('bike')">
+                    <div class="icon">🏍️</div>
+                    <div>Bike</div>
+                </button>
+                <button class="mode-btn" onclick="selectMode('public')">
+                    <div class="icon">🚌</div>
+                    <div>Public Transit</div>
+                </button>
+                <button class="mode-btn" onclick="selectMode('taxi')">
+                    <div class="icon">🚕</div>
+                    <div>Taxi/Ride</div>
+                </button>
+            </div>
+
+            <!-- Car Form -->
+            <div id="car-form" class="form-section active">
+                <div class="form-group">
+                    <label>Distance (km)</label>
+                    <input type="number" id="car-distance" placeholder="Enter distance" min="0" step="0.1">
+                </div>
+                <div class="two-column">
+                    <div class="form-group">
+                        <label>Fuel Price (₹/liter)</label>
+                        <input type="number" id="car-fuel-price" placeholder="e.g., 105" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Mileage (km/liter)</label>
+                        <input type="number" id="car-mileage" placeholder="e.g., 15" min="0" step="0.1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Additional Costs (₹) - Toll, Parking, etc.</label>
+                    <input type="number" id="car-additional" placeholder="Optional" min="0" step="1" value="0">
+                </div>
+                <button class="calculate-btn" onclick="calculateCar()">Calculate Cost</button>
+            </div>
+
+            <!-- Bike Form -->
+            <div id="bike-form" class="form-section">
+                <div class="form-group">
+                    <label>Distance (km)</label>
+                    <input type="number" id="bike-distance" placeholder="Enter distance" min="0" step="0.1">
+                </div>
+                <div class="two-column">
+                    <div class="form-group">
+                        <label>Fuel Price (₹/liter)</label>
+                        <input type="number" id="bike-fuel-price" placeholder="e.g., 105" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Mileage (km/liter)</label>
+                        <input type="number" id="bike-mileage" placeholder="e.g., 40" min="0" step="0.1">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Additional Costs (₹) - Parking, etc.</label>
+                    <input type="number" id="bike-additional" placeholder="Optional" min="0" step="1" value="0">
+                </div>
+                <button class="calculate-btn" onclick="calculateBike()">Calculate Cost</button>
+            </div>
+
+            <!-- Public Transit Form -->
+            <div id="public-form" class="form-section">
+                <div class="form-group">
+                    <label>Transit Type</label>
+                    <select id="public-type">
+                        <option value="bus">Bus</option>
+                        <option value="metro">Metro</option>
+                        <option value="train">Train</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Distance (km)</label>
+                    <input type="number" id="public-distance" placeholder="Enter distance" min="0" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label>Fare per km (₹)</label>
+                    <input type="number" id="public-fare" placeholder="e.g., 1.5" min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Base Fare (₹)</label>
+                    <input type="number" id="public-base" placeholder="Optional" min="0" step="1" value="0">
+                </div>
+                <button class="calculate-btn" onclick="calculatePublic()">Calculate Cost</button>
+            </div>
+
+            <!-- Taxi/Ride Form -->
+            <div id="taxi-form" class="form-section">
+                <div class="form-group">
+                    <label>Distance (km)</label>
+                    <input type="number" id="taxi-distance" placeholder="Enter distance" min="0" step="0.1">
+                </div>
+                <div class="two-column">
+                    <div class="form-group">
+                        <label>Base Fare (₹)</label>
+                        <input type="number" id="taxi-base" placeholder="e.g., 50" min="0" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Per km Rate (₹)</label>
+                        <input type="number" id="taxi-rate" placeholder="e.g., 12" min="0" step="0.01">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Waiting/Additional Charges (₹)</label>
+                    <input type="number" id="taxi-additional" placeholder="Optional" min="0" step="1" value="0">
+                </div>
+                <button class="calculate-btn" onclick="calculateTaxi()">Calculate Cost</button>
+            </div>
+
+            <div id="result" class="result">
+                <h2>💰 Cost Breakdown</h2>
+                <div id="result-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
